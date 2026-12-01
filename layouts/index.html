@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>{{ .Site.Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</section>
+
+{{ $recent := first 5 (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ with $recent }}
+<section class="recent">
+  <h2>Latest posts</h2>
+  <ul class="post-list">
+    {{- range . }}
+      {{ partial "post-item.html" . }}
+    {{- end }}
+  </ul>
+  <p class="more"><a href="{{ "posts/" | relURL }}">All posts &rarr;</a></p>
+</section>
+{{ end }}
+{{ end }}

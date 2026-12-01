@@ -1,0 +1,25 @@
+baseURL = "https://dvbnrg.github.io/"
+locale = "en-US"
+title = "Dave Banerjee"
+enableRobotsTXT = true
+
+[params]
+  description = "Notes on software, systems, and building things."
+  author = "Dave Banerjee"
+
+[taxonomies]
+  tag = "tags"
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Posts"
+    pageRef = "/posts"
+    weight = 20
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 30
