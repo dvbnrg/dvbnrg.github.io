@@ -22,3 +22,5 @@ hugo new posts/my-post.md
 ```
 
 New posts start as drafts. Set `draft: false` when one is ready to publish.
+
+Pushes to `main` rebuild and redeploy the whole site.
