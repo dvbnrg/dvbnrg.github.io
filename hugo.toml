@@ -30,7 +30,7 @@ enableRobotsTXT = true
   heroTitleLine1 = "Dave Banerjee"
   heroTitleLine2 = "Notes on software, systems, and building things."
   footerText = "Built with Hugo and the Mana theme"
-  favicon = "/favicon.svg"
+  favicon = "/avatar.png"
 
   [params.social]
     github = "https://github.com/dvbnrg"
