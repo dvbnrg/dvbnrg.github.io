@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HUGO_VERSION: 0.171.0
+  HUGO_VERSION: 0.160.0
 
 jobs:
   build:
@@ -33,6 +33,8 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: true
 
       - name: Setup Pages
         id: pages

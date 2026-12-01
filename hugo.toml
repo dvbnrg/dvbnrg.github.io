@@ -1,14 +1,39 @@
 baseURL = "https://dvbnrg.github.io/"
 locale = "en-US"
 title = "Dave Banerjee"
+theme = "mana"
 enableRobotsTXT = true
+
+[pagination]
+  pageSize = 10
+
+[outputs]
+  home = ["HTML", "JSON"]
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 6
+    ordered = false
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    noClasses = false
+    style = "catppuccin-macchiato"
 
 [params]
   description = "Notes on software, systems, and building things."
   author = "Dave Banerjee"
+  heroTitleLine1 = "Dave Banerjee"
+  heroTitleLine2 = "Notes on software, systems, and building things."
+  footerText = "Built with Hugo and the Mana theme"
+  favicon = "/favicon.svg"
 
-[taxonomies]
-  tag = "tags"
+  [params.social]
+    github = "https://github.com/dvbnrg"
 
 [menus]
   [[menus.main]]
