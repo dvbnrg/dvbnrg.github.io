@@ -1,6 +1,0 @@
-node_modules/
-.astro/
-.emdash/
-.env
-.cloudflare/
-dist/
