@@ -1,0 +1,14 @@
+---
+import PostList from "../../components/PostList.astro";
+import Base from "../../layouts/Base.astro";
+
+const description = "Notes, essays, and project write-ups.";
+---
+
+<Base title="Posts" description={description}>
+  <div class="column">
+    <h1 class="page-title outline">Posts</h1>
+    <p class="lead">{description}</p>
+    <PostList />
+  </div>
+</Base>

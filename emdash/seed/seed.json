@@ -1,0 +1,477 @@
+{
+  "version": "1",
+  "meta": {
+    "name": "Dave Banerjee"
+  },
+  "settings": {
+    "title": "Dave Banerjee",
+    "tagline": "Notes on software, systems, and building things.",
+    "social": {
+      "github": "https://github.com/dvbnrg"
+    }
+  },
+  "collections": [
+    {
+      "slug": "posts",
+      "label": "Posts",
+      "labelSingular": "Post",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "scheduling",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/posts/{slug}",
+      "sortOrder": 1,
+      "dateField": "publishedAt",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Summary",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/{slug}",
+      "sortOrder": 2,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Summary",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "hierarchical": false,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "meta",
+          "label": "meta"
+        },
+        {
+          "slug": "hugo",
+          "label": "hugo"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Primary navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "type": "custom",
+          "label": "Posts",
+          "url": "/posts"
+        },
+        {
+          "type": "page",
+          "label": "About",
+          "ref": "about",
+          "collection": "pages"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Home",
+          "excerpt": "Notes on software, systems, and building things.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k0",
+                  "text": "Hi, I'm Dave. This is where I write about software architecture, DevSecOps, and systems engineering, plus whatever I'm building on the side.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "about",
+        "slug": "about",
+        "status": "published",
+        "data": {
+          "title": "About",
+          "excerpt": "A bit about who writes this site.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2",
+                  "text": "I'm a software systems architect with a background in DevSecOps. I care about systems that are simple to operate, easy to reason about, and secure by default.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4",
+                  "text": "Outside of work I'm into live music, working out, cooking healthy food, investing, and working on side projects.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "posts": [
+      {
+        "id": "hello-world",
+        "slug": "hello-world",
+        "status": "published",
+        "data": {
+          "title": "Hello, world",
+          "excerpt": "How this site is built and how to publish to it.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "kc",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k7",
+                  "href": "https://gohugo.io"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6",
+                  "text": "This site is built with ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8",
+                  "text": "Hugo",
+                  "marks": [
+                    "k7"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9",
+                  "text": ", a fast static site generator written in Go. The source lives in this repo, and GitHub Actions builds and publishes it to GitHub Pages on every push to ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "ka",
+                  "text": "main",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kb",
+                  "text": ".",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ke",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kd",
+                  "text": "How it works",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ki",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kf",
+                  "text": "Content is Markdown in ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kg",
+                  "text": "content/",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kh",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "km",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kj",
+                  "text": "Page templates are in ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kk",
+                  "text": "layouts/",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kl",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kq",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kn",
+                  "text": "Styles are in ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "ko",
+                  "text": "assets/css/",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kp",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "ku",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kr",
+                  "text": "The workflow in ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "ks",
+                  "text": ".github/workflows/hugo.yml",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kt",
+                  "text": " does the build and deploy.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kw",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kv",
+                  "text": "Writing a new post",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "code",
+              "_key": "kx",
+              "language": "bash",
+              "code": "hugo new posts/my-post.md"
+            },
+            {
+              "_type": "block",
+              "_key": "k11",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ky",
+                  "text": "New posts start as drafts. Set ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kz",
+                  "text": "draft: false",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k10",
+                  "text": " when one is ready to publish.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k15",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k12",
+                  "text": "Pushes to ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k13",
+                  "text": "main",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k14",
+                  "text": " rebuild and redeploy the whole site.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "tag": [
+            "meta",
+            "hugo"
+          ]
+        }
+      }
+    ]
+  }
+}

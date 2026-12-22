@@ -1,0 +1,92 @@
+---
+// Page shell. Name, tagline, menu and social links all come from the admin.
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/space-grotesk";
+import "../styles/site.css";
+import { getMenu, getSiteSettings } from "emdash";
+import { createPublicPageContext } from "emdash/page";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+
+interface Props {
+  title?: string;
+  description?: string | null;
+  content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, description, content } = Astro.props;
+const [settings, menu] = await Promise.all([getSiteSettings(), getMenu("primary")]);
+const siteName = settings.title ?? "Dave Banerjee";
+const fullTitle = title ? `${title} | ${siteName}` : siteName;
+
+const page = createPublicPageContext({
+  Astro,
+  kind: content ? "content" : "custom",
+  pageType: content?.collection === "posts" ? "article" : "website",
+  title: fullTitle,
+  pageTitle: title ?? siteName,
+  description: description ?? settings.tagline,
+  siteName,
+  content,
+});
+
+const trim = (path: string) => path.replace(/\/$/, "") || "/";
+const here = trim(Astro.url.pathname);
+const isActive = (url: string) =>
+  trim(url) === here || (trim(url) !== "/" && here.startsWith(`${trim(url)}/`));
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {!settings.favicon && <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+    <script is:inline>
+      // Apply the saved theme before first paint to avoid a flash.
+      document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "dark";
+    </script>
+    <EmDashHead page={page} />
+  </head>
+  <body>
+    <EmDashBodyStart page={page} />
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="logo" href="/">{siteName}</a>
+        <ul>
+          {
+            menu?.items.map((item) => (
+              <li>
+                <a href={item.url} target={item.target} aria-current={isActive(item.url) ? "page" : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="icon-button" href="/search" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        </a>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch between light and dark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.4 6.4l-.7-.7M6.3 6.3l-.7-.7m12.8 0l-.7.7M6.3 17.7l-.7.7"></path></svg>
+        </button>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <p>© {new Date().getFullYear()} {siteName}</p>
+      {settings.social?.github && <a href={settings.social.github}>GitHub</a>}
+    </footer>
+    <script>
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+        localStorage.setItem("theme", root.dataset.theme);
+      });
+    </script>
+    <EmDashBodyEnd page={page} />
+  </body>
+</html>
