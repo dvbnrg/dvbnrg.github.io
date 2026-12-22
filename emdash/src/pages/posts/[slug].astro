@@ -1,0 +1,26 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import { PortableText } from "emdash/ui";
+import PostMeta from "../../components/PostMeta.astro";
+import Base from "../../layouts/Base.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry: post, error } = await getEmDashEntry("posts", slug);
+if (error) throw error;
+if (!post) return Astro.rewrite("/404");
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.excerpt}
+  content={{ collection: "posts", id: post.data.id, slug }}
+>
+  <article class="column">
+    <p class="crumbs"><a href="/posts">Posts</a></p>
+    <h1 {...post.edit.title}>{post.data.title}</h1>
+    {post.data.excerpt && <p class="lead" {...post.edit.excerpt}>{post.data.excerpt}</p>}
+    <PostMeta post={post} />
+    <div class="prose" {...post.edit.content}><PortableText value={post.data.content} /></div>
+  </article>
+</Base>

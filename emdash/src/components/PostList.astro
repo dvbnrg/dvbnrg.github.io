@@ -1,0 +1,29 @@
+---
+// Post cards, newest first. Pass `tag` to filter or `limit` to shorten.
+import { getEmDashCollection } from "emdash";
+import PostMeta from "./PostMeta.astro";
+
+interface Props {
+  tag?: string;
+  limit?: number;
+}
+const { tag, limit } = Astro.props;
+const { entries: posts, error } = await getEmDashCollection("posts", {
+  status: "published",
+  orderBy: { published_at: "desc" },
+  limit,
+  where: tag ? { tag } : undefined,
+});
+if (error) throw error;
+---
+
+{posts.length === 0 && <p class="muted">No posts yet.</p>}
+{
+  posts.map((post) => (
+    <article class="card">
+      <h3><a href={`/posts/${post.data.slug}`}>{post.data.title}</a></h3>
+      {post.data.excerpt && <p>{post.data.excerpt}</p>}
+      <PostMeta post={post} />
+    </article>
+  ))
+}
