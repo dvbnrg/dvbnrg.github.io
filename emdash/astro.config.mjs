@@ -1,20 +1,20 @@
-import node from "@astrojs/node";
+import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
+import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig } from "astro/config";
-import emdash, { local } from "emdash/astro";
-import { sqlite } from "emdash/db";
+import emdash from "emdash/astro";
 
-// Content lives in SQLite (data.db) and uploads/. Both are git-ignored, so back them up.
+// DB and MEDIA are defined in cloudflare.config.ts. Local dev emulates both in .cloudflare/state/.
 export default defineConfig({
   output: "server", // edits show up without a rebuild
-  adapter: node({ mode: "standalone" }),
+  adapter: cloudflare(),
   redirects: { "/tag/[slug]": "/tags/[slug]" }, // EmDash menus link to /tag, the Hugo site used /tags
   devToolbar: { enabled: false }, // it covers page content on phones
   integrations: [
     react(), // powers the admin
     emdash({
-      database: sqlite({ url: "file:./data.db" }),
-      storage: local({ directory: "./uploads", baseUrl: "/_emdash/api/media/file" }),
+      database: d1({ binding: "DB" }),
+      storage: r2({ binding: "MEDIA" }),
     }),
   ],
 });

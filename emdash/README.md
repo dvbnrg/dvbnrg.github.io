@@ -14,7 +14,9 @@ npm run dev
 - Site: http://localhost:4321
 - Admin: http://localhost:4321/_emdash/admin (the first visit runs setup and creates your account with a passkey)
 
-In the setup wizard, keep **Sample content** selected: that is the copy of the Hugo content in `seed/seed.json`. Until setup is done, only the home page works. After that, content lives in `data.db` and `uploads/`, which are git-ignored. To start over, stop the server and delete them.
+In the setup wizard, keep **Sample content** selected: that is the copy of the Hugo content in `seed/seed.json`. Until setup is done, only the home page works.
+
+Local content lives in `.cloudflare/state/`, which emulates Cloudflare's database and storage and is git-ignored. To start over, stop the server and delete that folder. Local edits never reach the live site.
 
 ## Where to edit what
 
@@ -27,9 +29,20 @@ In the setup wizard, keep **Sample content** selected: that is the copy of the H
 
 Layout is in `src/layouts`, routes in `src/pages`, and colors in `src/styles/site.css`.
 
-## Before going live
+## Deploy to Cloudflare
 
-- GitHub Pages can't run this, because EmDash needs a server. Use a [Node host with a persistent disk](https://docs.emdashcms.com/deployment/nodejs/) or [Cloudflare](https://docs.emdashcms.com/deployment/cloudflare/), which needs a different adapter, database and storage in `astro.config.mjs`.
-- Set `EMDASH_SITE_URL` (setup refuses to run without it) and `EMDASH_ENCRYPTION_KEY` on the host, and back up `data.db` and `uploads/`.
-- Create the admin account right after the first deploy.
-- The import stamps posts with today's date. Set "Hello, world" back to December 1, 2026 with **Publication date** in its sidebar.
+The site runs as a Worker, with content in D1 and uploads in R2. Resources are listed in `cloudflare.config.ts`, and the first deploy creates them. R2 must be enabled on the account first.
+
+1. Pick the address before you start. Passkeys only work on the domain where setup ran. For your own domain, it must already be on Cloudflare: add `domains: ["blog.example.com"]` under `worker` in `cloudflare.config.ts`.
+2. Sign in and deploy:
+   ```bash
+   npx cf auth login
+   npm run deploy
+   ```
+3. Open `/_emdash/admin` on that address **right away** and finish setup with **Sample content**. Until you do, anyone who finds the page can claim the admin account.
+4. Set the "Hello, world" date back to December 1, 2026 with **Publication date** in its sidebar.
+5. The site starts in staging, hidden from search engines. Go live from **Settings** when you're ready.
+
+The Workers Free plan allows 10 ms of CPU time per request. If pages or the admin fail with CPU errors, move to the paid plan.
+
+`https://dvbnrg.github.io` can't point at Cloudflare. After the switch, it can redirect to the new address.
