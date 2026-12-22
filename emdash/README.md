@@ -33,12 +33,10 @@ Layout is in `src/layouts`, routes in `src/pages`, and colors in `src/styles/sit
 
 The site runs as a Worker, with content in D1 and uploads in R2. Resources are listed in `cloudflare.config.ts`, and the first deploy creates them. R2 must be enabled on the account first.
 
-1. Pick the address before you start. Passkeys only work on the domain where setup ran. For your own domain, it must already be on Cloudflare: add `domains: ["blog.example.com"]` under `worker` in `cloudflare.config.ts`.
-2. Sign in and deploy:
-   ```bash
-   npx cf auth login
-   npm run deploy
-   ```
+The address is `https://dvbnrg-blog.<your-subdomain>.workers.dev`. Passkeys only work on the domain where setup ran, so to use your own domain instead, add `domains: ["blog.example.com"]` under `worker` in `cloudflare.config.ts` before setup.
+
+1. In Cloudflare, create an API token from the **Edit Cloudflare Workers** template and add **D1: Edit** to it (the template leaves it out). In this repo's **Settings → Secrets and variables → Actions**, save it as `CLOUDFLARE_API_TOKEN`, and your account ID as `CLOUDFLARE_ACCOUNT_ID`.
+2. In the **Actions** tab, run **Deploy EmDash blog to Cloudflare**. It never runs by itself, and only shows up once the workflow is on `main`. From a computer, `npx cf auth login` and `npm run deploy` do the same without the secrets.
 3. Open `/_emdash/admin` on that address **right away** and finish setup with **Sample content**. Until you do, anyone who finds the page can claim the admin account.
 4. Set the "Hello, world" date back to December 1, 2026 with **Publication date** in its sidebar.
 5. The site starts in staging, hidden from search engines. Go live from **Settings** when you're ready.
